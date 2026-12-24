@@ -1,0 +1,10 @@
+{
+  "name": "food-roulette-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "GITHUB_REPO": "Tyson-Huh/Food-Roulette",
+    "DATA_BRANCH": "data",
+    "ALLOWED_ORIGIN": "https://tyson-huh.github.io"
+  }
+}
