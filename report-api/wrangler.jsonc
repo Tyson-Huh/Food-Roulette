@@ -1,5 +1,5 @@
 {
-  "name": "food-roulette-api",
+  "name": "food-roulette",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "vars": {
