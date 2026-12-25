@@ -1,7 +1,7 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ea580c"><title>오늘 뭐 먹지? 음식점 룰렛</title><style>*{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#292524;font-family:system-ui,'Malgun Gothic',sans-serif}main{max-width:520px;margin:auto;padding:18px 15px 55px}h1{text-align:center;margin:12px 0 3px}.sub{text-align:center;color:#78716c;margin:0 0 18px}.card{background:#fff;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 22px #9a341211}label{display:block;font-weight:700;margin:13px 0 6px}select,input,button{font:inherit}select,input[type=range]{width:100%}select{padding:12px;border:1px solid #e7e5e4;border-radius:10px;background:white}input{accent-color:#ea580c}button{cursor:pointer;border:0;border-radius:12px;padding:12px;font-weight:700}button:disabled{opacity:.5}.primary{background:#ea580c;color:white;width:100%;margin-top:12px}.secondary{background:#ffedd5;color:#9a3412}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:#78716c;font-size:13px}.wheelbox{position:relative;width:min(78vw,290px);height:min(78vw,290px);margin:18px auto}.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:29px;color:#9a3412;z-index:1}.wheel{height:100%;border-radius:50%;border:8px solid white;box-shadow:0 5px 20px #9a341233;display:grid;place-items:center;background:conic-gradient(#fb923c 0 45deg,#fed7aa 45deg 90deg,#fdba74 90deg 135deg,#ffedd5 135deg 180deg,#fb923c 180deg 225deg,#fed7aa 225deg 270deg,#fdba74 270deg 315deg,#ffedd5 315deg);transition:transform 3s cubic-bezier(.12,.65,.14,1)}.wheel span{background:white;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900}.item{padding:13px 0;border-bottom:1px solid #eee}.item:last-child{border:0}.name{font-weight:800;font-size:17px}.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.links a{background:#ffedd5;color:#9a3412;padding:8px;border-radius:9px;text-decoration:none;font-size:13px}.hide{display:none}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}.tier-nobi{background:#dcfce7;color:#166534}.tier-seomin{background:#dbeafe;color:#1e40af}.tier-pyeongmin{background:#fef3c7;color:#92400e}.tier-yangban{background:#fce7f3;color:#9d174d}.tier-good{background:#16a34a;color:#fff}.check{display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer}.check input{width:auto}select:disabled{opacity:.6;background:#f5f5f4;cursor:not-allowed}.result{background:#fff7ed;padding:12px;border-radius:12px;margin-top:13px}.status{white-space:pre-wrap;font-size:13px;color:#57534e}small{color:#78716c}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10}.sheet.hide{display:none}.panel{background:#fff;width:100%;max-width:520px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 26px}.panel h3{margin:0 0 10px}.opt{display:block;width:100%;text-align:left;background:#ffedd5;color:#9a3412;margin:8px 0;padding:14px}.pick{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e7e5e4;margin:6px 0;padding:10px;font-weight:600}.pick small{display:block;font-weight:400}.scroll{max-height:42vh;overflow:auto}textarea,input[type=number]{width:100%;padding:11px;border:1px solid #e7e5e4;border-radius:10px;font:inherit}textarea{min-height:130px;resize:vertical}.panel .row{margin-top:10px}.danger{background:#dc2626;color:#fff;width:100%;margin-top:10px}.fb{font-size:13px;margin-top:8px;color:#9a3412;white-space:pre-wrap}.closed-note{color:#b91c1c;font-size:12px;font-weight:700;margin-top:6px}</style></head><body><main><div class="row"><span></span><button id="lang" class="secondary" type="button" aria-label="Switch language">KOR / EN 🌐</button></div><h1 data-i="title">🍚 오늘 뭐 먹지?</h1><p class="sub" data-i="subtitle">내 주변 밥집 랜덤 룰렛</p><section class="card"><div class="row"><div><b data-i="locationTitle">📍 현재 위치</b><div id="location" class="muted" data-i="locationPending">위치 확인 전</div></div><button id="locate" class="secondary" data-i="gps">GPS 확인</button></div><label for="radius"><span data-i="radius">검색 반경</span> <span id="radiusText">750m</span></label><input id="radius" type="range" min="250" max="1500" step="250" value="750"><div class="row muted"><span>250m</span><span>1,500m</span></div><label for="budget" data-i="budget">가격 등급</label><select id="budget"><option value="all">전체</option><option value="nobi">노비</option><option value="seomin">서민 ₩</option><option value="pyeongmin">평민 ₩₩</option><option value="yangban">양반 ₩₩₩</option></select><label for="category" data-i="category">음식 종류</label><select id="category"><option value="all">전체</option><option value="한식">한식</option><option value="중식">중식</option><option value="일식">일식</option><option value="양식">양식</option><option value="분식">분식</option><option value="기타">기타</option></select><label class="check"><input type="checkbox" id="goodPriceOnly"> <span data-i="goodPriceOnly">착한가격업소만 보기</span></label><button class="primary" id="search" data-i="search">🔎 주변 음식점 검색</button><p id="status" class="status" role="status" aria-live="polite">GPS 위치를 확인해 주세요.</p></section><section class="card"><div class="wheelbox"><div class="pointer">▼</div><div class="wheel" id="wheel"><span>오늘의<br>식사는?</span></div></div><p class="muted" style="text-align:center" data-i="fair">검색된 모든 후보가 동일한 확률로 추첨됩니다.</p><button class="primary" id="spin" disabled data-i="spin">🎯 룰렛 돌리기</button><div id="result" class="result hide" aria-live="polite"></div></section><section class="card"><div class="row"><b><span data-i="places">음식점 목록</span> <span id="count">0</span></b><button class="secondary" id="toggle" data-i="list">목록 보기</button></div><div id="list" class="hide"></div></section><section class="card"><div class="row"><b>💬 <span id="sugTitle">건의사항</span></b><button class="secondary" id="sugOpen" type="button">건의하기</button></div></section><div id="sheet" class="sheet hide" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div><small data-i="footer">소상공인시장진흥공단 상가(상권)정보(2026.09) · 행정안전부 착한가격업소(2026.09.30). GPS 직선거리 기준. 가격 등급은 업종·상호 기반 추정치이며 착한가격업소는 노비로 고정됩니다.</small></main><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ea580c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="오늘 뭐 먹지?"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="manifest" href="./manifest.json"><title>오늘 뭐 먹지? 음식점 룰렛</title><style>*{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#292524;font-family:system-ui,'Malgun Gothic',sans-serif}main{max-width:520px;margin:auto;padding:18px 15px 55px}h1{text-align:center;margin:12px 0 3px}.sub{text-align:center;color:#78716c;margin:0 0 18px}.card{background:#fff;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 22px #9a341211}label{display:block;font-weight:700;margin:13px 0 6px}select,input,button{font:inherit}select,input[type=range]{width:100%}select{padding:12px;border:1px solid #e7e5e4;border-radius:10px;background:white}input{accent-color:#ea580c}button{cursor:pointer;border:0;border-radius:12px;padding:12px;font-weight:700}button:disabled{opacity:.5}.primary{background:#ea580c;color:white;width:100%;margin-top:12px}.secondary{background:#ffedd5;color:#9a3412}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:#78716c;font-size:13px}.wheelbox{position:relative;width:min(78vw,290px);height:min(78vw,290px);margin:18px auto}.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:29px;color:#9a3412;z-index:1}.wheel{height:100%;border-radius:50%;border:8px solid white;box-shadow:0 5px 20px #9a341233;display:grid;place-items:center;background:conic-gradient(#fb923c 0 45deg,#fed7aa 45deg 90deg,#fdba74 90deg 135deg,#ffedd5 135deg 180deg,#fb923c 180deg 225deg,#fed7aa 225deg 270deg,#fdba74 270deg 315deg,#ffedd5 315deg);transition:transform 3s cubic-bezier(.12,.65,.14,1)}.wheel span{background:white;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900}.item{padding:13px 0;border-bottom:1px solid #eee}.item:last-child{border:0}.name{font-weight:800;font-size:17px}.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.links a{background:#ffedd5;color:#9a3412;padding:8px;border-radius:9px;text-decoration:none;font-size:13px}.hide{display:none}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}.tier-nobi{background:#dcfce7;color:#166534}.tier-seomin{background:#dbeafe;color:#1e40af}.tier-pyeongmin{background:#fef3c7;color:#92400e}.tier-yangban{background:#fce7f3;color:#9d174d}.tier-good{background:#16a34a;color:#fff}.check{display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer}.check input{width:auto}select:disabled{opacity:.6;background:#f5f5f4;cursor:not-allowed}.result{background:#fff7ed;padding:12px;border-radius:12px;margin-top:13px}.status{white-space:pre-wrap;font-size:13px;color:#57534e}small{color:#78716c}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10}.sheet.hide{display:none}.panel{background:#fff;width:100%;max-width:520px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 26px}.panel h3{margin:0 0 10px}.opt{display:block;width:100%;text-align:left;background:#ffedd5;color:#9a3412;margin:8px 0;padding:14px}.pick{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e7e5e4;margin:6px 0;padding:10px;font-weight:600}.pick small{display:block;font-weight:400}.scroll{max-height:42vh;overflow:auto}textarea,input[type=number]{width:100%;padding:11px;border:1px solid #e7e5e4;border-radius:10px;font:inherit}textarea{min-height:130px;resize:vertical}.panel .row{margin-top:10px}.danger{background:#dc2626;color:#fff;width:100%;margin-top:10px}.fb{font-size:13px;margin-top:8px;color:#9a3412;white-space:pre-wrap}.closed-note{color:#b91c1c;font-size:12px;font-weight:700;margin-top:6px}.check-row{margin:13px 0 6px;flex-wrap:wrap}.check-row .check{margin:0}.detail-btn{padding:8px 13px;font-size:13px;border-radius:10px;white-space:nowrap}</style></head><body><main><div class="row"><span></span><button id="lang" class="secondary" type="button" aria-label="Switch language">KOR / EN 🌐</button></div><h1 data-i="title">🍚 오늘 뭐 먹지?</h1><p class="sub" data-i="subtitle">내 주변 밥집 랜덤 룰렛</p><section class="card"><div class="row"><div><b data-i="locationTitle">📍 현재 위치</b><div id="location" class="muted" data-i="locationPending">위치 확인 전</div></div><button id="locate" class="secondary" data-i="gps">GPS 확인</button></div><label for="radius"><span data-i="radius">검색 반경</span> <span id="radiusText">750m</span></label><input id="radius" type="range" min="250" max="1500" step="250" value="750"><div class="row muted"><span>250m</span><span>1,500m</span></div><label for="budget" data-i="budget">가격 등급</label><select id="budget"><option value="all">전체</option><option value="nobi">노비</option><option value="seomin">서민 ₩</option><option value="pyeongmin">평민 ₩₩</option><option value="yangban">양반 ₩₩₩</option></select><label for="category" data-i="category">음식 종류</label><select id="category"><option value="all">전체</option><option value="한식">한식</option><option value="중식">중식</option><option value="일식">일식</option><option value="양식">양식</option><option value="분식">분식</option><option value="기타">기타</option></select><div class="row check-row"><label class="check"><input type="checkbox" id="goodPriceOnly"> <span data-i="goodPriceOnly">착한가격업소만 보기</span></label><button type="button" class="secondary detail-btn" id="detailSearch" data-i="detailSearch">상세검색</button></div><button class="primary" id="search" data-i="search">🔎 주변 음식점 검색</button><p id="status" class="status" role="status" aria-live="polite">GPS 위치를 확인해 주세요.</p></section><section class="card"><div class="wheelbox"><div class="pointer">▼</div><div class="wheel" id="wheel"><span>오늘의<br>식사는?</span></div></div><p class="muted" style="text-align:center" data-i="fair">검색된 모든 후보가 동일한 확률로 추첨됩니다.</p><button class="primary" id="spin" disabled data-i="spin">🎯 룰렛 돌리기</button><div id="result" class="result hide" aria-live="polite"></div></section><section class="card"><div class="row"><b><span data-i="places">음식점 목록</span> <span id="count">0</span></b><button class="secondary" id="toggle" data-i="list">목록 보기</button></div><div id="list" class="hide"></div></section><section class="card"><div class="row"><b>💬 <span id="sugTitle">건의사항</span></b><button class="secondary" id="sugOpen" type="button">건의하기</button></div></section><div id="sheet" class="sheet hide" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div><small data-i="footer">소상공인시장진흥공단 상가(상권)정보(2026.09) · 행정안전부 착한가격업소(2026.09.30). GPS 직선거리 기준. 가격 등급은 업종·상호 기반 추정치이며 착한가격업소는 노비로 고정됩니다.</small></main><script>
 const $=id=>document.getElementById(id),rad=x=>x*Math.PI/180;
 let position=null,places=[],rotation=0,spinning=false,req=0,lang=localStorage.getItem('foodLang')==='en'?'en':'ko';
-const dict={ko:{title:'🍚 오늘 뭐 먹지?',subtitle:'내 주변 밥집 랜덤 룰렛',locationTitle:'📍 현재 위치',locationPending:'위치 확인 전',gps:'GPS 확인',radius:'검색 반경',budget:'가격 등급',category:'음식 종류',goodPriceOnly:'착한가격업소만 보기',search:'🔎 주변 음식점 검색',notice:'※ 전국 상가정보 공공데이터(2026.09) + 착한가격업소 데이터를 사용해 즉시 검색합니다.',fair:'검색된 모든 후보가 동일한 확률로 추첨됩니다.',spin:'🎯 룰렛 돌리기',places:'음식점 목록',list:'목록 보기',close:'목록 닫기',footer:'소상공인시장진흥공단 상가(상권)정보(2026.09) · 행정안전부 착한가격업소(2026.09.30). GPS 직선거리 기준. 가격 등급은 업종·상호 기반 추정치이며 착한가격업소는 노비로 고정됩니다.',gpsOk:'위치 확인 완료',gpsError:'GPS 위치를 확인할 수 없습니다. 위치 권한을 확인해 주세요.',needGps:'먼저 GPS 확인 버튼을 눌러 주세요.',ready:'위치 확인 완료. 음식점을 검색해 주세요.',changed:'설정이 변경됐습니다. 다시 검색해 주세요.',loading:'음식점 검색 중... (4개 무료 서버 동시 조회, 최대 12초)',found:'개 음식점 검색 완료',empty:'조건에 맞는 음식점이 없습니다. 필터나 반경을 조정해 보세요.',goodMissing:'이 반경에는 지정된 착한가격 음식점이 없습니다. 반경을 넓혀 보세요.',goodBadge:'착한가격',goodMetaOk:'',goodMetaOff:'',failed:'검색 서버가 일시적으로 응답하지 않습니다. 잠시 후 다시 시도해 주세요.',cached:'저장된 검색 결과를 표시했습니다.',unknownCategory:'기타',naver:'네이버 지도',kakao:'카카오맵',google:'구글 지도',wheel:'오늘의<br>식사는?'},en:{title:'🍚 What Should I Eat?',subtitle:'Spin for a restaurant near you',locationTitle:'📍 Current location',locationPending:'Location not checked',gps:'Find GPS',radius:'Search radius',budget:'Price tier',category:'Cuisine',goodPriceOnly:'Good Price Stores only',search:'🔎 Find nearby restaurants',notice:'※ This app uses free public map data. If a search is slow or fails, please wait and try again.',fair:'Every restaurant found has an equal chance of being selected.',spin:'🎯 Spin the wheel',places:'Restaurants',list:'Show list',close:'Hide list',footer:'© OpenStreetMap contributors · ODbL. Straight-line GPS distance. Price tiers are estimated from cuisine/name; matched Good Price Stores are locked to the lowest tier.',gpsOk:'Location ready',gpsError:'Could not read GPS location. Please check permissions.',needGps:'Please press Find GPS first.',ready:'Location ready. Search for nearby restaurants.',changed:'Settings changed. Please search again.',loading:'Searching restaurants... (4 servers in parallel, max 12s)',found:'restaurants found',empty:'No matching restaurants. Try adjusting filters or radius.',goodMissing:'Good Price Store dataset (goodprice.json) is not uploaded yet. Add it to the repo for auto-matching.',goodBadge:'Good Price',goodMetaOk:'',goodMetaOff:'',failed:'Search servers are temporarily unavailable. Please try again shortly.',cached:'Showing cached results.',unknownCategory:'Other',naver:'Naver Map',kakao:'Kakao Map',google:'Google Maps',wheel:'Today\x27s<br>meal?'}};
+const dict={ko:{title:'🍚 오늘 뭐 먹지?',subtitle:'내 주변 밥집 랜덤 룰렛',locationTitle:'📍 현재 위치',locationPending:'위치 확인 전',gps:'GPS 확인',radius:'검색 반경',budget:'가격 등급',category:'음식 종류',goodPriceOnly:'착한가격업소만 보기',detailSearch:'상세검색',detailFallback:'(오픈소스 지도 응답 지연으로 DB 결과만 표시)',search:'🔎 주변 음식점 검색',notice:'※ 전국 상가정보 공공데이터(2026.09) + 착한가격업소 데이터를 사용해 즉시 검색합니다.',fair:'검색된 모든 후보가 동일한 확률로 추첨됩니다.',spin:'🎯 룰렛 돌리기',places:'음식점 목록',list:'목록 보기',close:'목록 닫기',footer:'소상공인시장진흥공단 상가(상권)정보(2026.09) · 행정안전부 착한가격업소(2026.09.30). GPS 직선거리 기준. 가격 등급은 업종·상호 기반 추정치이며 착한가격업소는 노비로 고정됩니다.',gpsOk:'위치 확인 완료',gpsError:'GPS 위치를 확인할 수 없습니다. 위치 권한을 확인해 주세요.',needGps:'먼저 GPS 확인 버튼을 눌러 주세요.',ready:'위치 확인 완료. 음식점을 검색해 주세요.',changed:'설정이 변경됐습니다. 다시 검색해 주세요.',loading:'음식점 검색 중... (4개 무료 서버 동시 조회, 최대 12초)',found:'개 음식점 검색 완료',empty:'조건에 맞는 음식점이 없습니다. 필터나 반경을 조정해 보세요.',goodMissing:'이 반경에는 지정된 착한가격 음식점이 없습니다. 반경을 넓혀 보세요.',goodBadge:'착한가격',goodMetaOk:'',goodMetaOff:'',failed:'검색 서버가 일시적으로 응답하지 않습니다. 잠시 후 다시 시도해 주세요.',cached:'저장된 검색 결과를 표시했습니다.',unknownCategory:'기타',naver:'네이버 지도',kakao:'카카오맵',google:'구글 지도',wheel:'오늘의<br>식사는?'},en:{title:'🍚 What Should I Eat?',subtitle:'Spin for a restaurant near you',locationTitle:'📍 Current location',locationPending:'Location not checked',gps:'Find GPS',radius:'Search radius',budget:'Price tier',category:'Cuisine',goodPriceOnly:'Good Price Stores only',detailSearch:'Detailed search',detailFallback:'(Open-source map timed out; showing DB results only)',search:'🔎 Find nearby restaurants',notice:'※ This app uses free public map data. If a search is slow or fails, please wait and try again.',fair:'Every restaurant found has an equal chance of being selected.',spin:'🎯 Spin the wheel',places:'Restaurants',list:'Show list',close:'Hide list',footer:'© OpenStreetMap contributors · ODbL. Straight-line GPS distance. Price tiers are estimated from cuisine/name; matched Good Price Stores are locked to the lowest tier.',gpsOk:'Location ready',gpsError:'Could not read GPS location. Please check permissions.',needGps:'Please press Find GPS first.',ready:'Location ready. Search for nearby restaurants.',changed:'Settings changed. Please search again.',loading:'Searching restaurants... (4 servers in parallel, max 12s)',found:'restaurants found',empty:'No matching restaurants. Try adjusting filters or radius.',goodMissing:'Good Price Store dataset (goodprice.json) is not uploaded yet. Add it to the repo for auto-matching.',goodBadge:'Good Price',goodMetaOk:'',goodMetaOff:'',failed:'Search servers are temporarily unavailable. Please try again shortly.',cached:'Showing cached results.',unknownCategory:'Other',naver:'Naver Map',kakao:'Kakao Map',google:'Google Maps',wheel:'Today\x27s<br>meal?'}};
 const t=k=>dict[lang][k]||k;
 function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(k==='locationPending'&&position)return;el.textContent=t(k)});$('lang').textContent=lang==='ko'?'KOR ● / EN':'KOR / ● EN';$('wheel').querySelector('span').innerHTML=t('wheel');for(const [id,options] of [['budget',lang==='ko'?['전체','노비','서민 ₩','평민 ₩₩','양반 ₩₩₩']:['All','Peasant (Lowest)','Commoner ₩','Townsfolk ₩₩','Noble ₩₩₩']],['category',lang==='ko'?['전체','한식','중식','일식','양식','분식','기타']:['All','Korean','Chinese','Japanese','Western','Street food','Other']]])Array.from($(id).options).forEach((o,i)=>o.textContent=options[i]);$('toggle').textContent=$('list').classList.contains('hide')?t('list'):t('close');renderList();updateGoodMeta();if(position)$('location').textContent=t('gpsOk')}
 function meters(a,b,c,d){const x=rad(c-a),y=rad(d-b),h=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 12742000*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
@@ -33,7 +33,70 @@ function cacheKey(lat,lon){return 'foodOSM2:'+lat.toFixed(3)+':'+lon.toFixed(3)}
 function readCache(lat,lon,r){if(lastRaw&&lastRaw.key===cacheKey(lat,lon)&&lastRaw.r>=r&&Date.now()-lastRaw.time<CACHE_TTL)return lastRaw.data;try{const c=JSON.parse(localStorage.getItem(cacheKey(lat,lon))||'null');if(c&&c.r>=r&&Date.now()-c.time<CACHE_TTL&&Array.isArray(c.data?.elements)){lastRaw={key:cacheKey(lat,lon),r:c.r,time:c.time,data:c.data};return c.data}}catch{}return null}
 function writeCache(lat,lon,r,data){const entry={key:cacheKey(lat,lon),r,time:Date.now(),data};lastRaw=entry;try{localStorage.setItem(entry.key,JSON.stringify({r,time:entry.time,data}))}catch{}}
 async function fetchOne(endpoint,query,ctrl){const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams({data:query}),signal:ctrl.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.elements))throw Error('Invalid response');return data}
-async function overpass(query){const ctrls=endpoints.map(()=>new AbortController()),timers=ctrls.map(c=>setTimeout(()=>c.abort(),12000));try{const data=await Promise.any(endpoints.map((ep,i)=>fetchOne(ep,query,ctrls[i])));return data}catch(e){const msg=e?.errors?.map(x=>x.name==='AbortError'?'timeout':x.message).join(', ')||e.message||'timeout';throw Error(msg)}finally{timers.forEach(clearTimeout);ctrls.forEach(c=>c.abort())}}
+const LOADING_MSGS={
+ ko:[
+  '주위 건물을 돌아보는 중...',
+  '빌딩 상가에 올라가보는 중...',
+  '가정집 방문 중... 아, 여기 아니다!',
+  '길가는 아가씨에게 물어보는 중...',
+  '톰크루즈 방문 맛집 둘러보는 중...',
+  '이쑤시개 쑤시는 아저씨한테 물어보는 중...',
+  '지나가는 택시기사님께 물어보는 중...',
+  '처음 보는 골목 돌아보는 중...',
+  '배달 라이더 따라가는 중...',
+  '옆 테이블 냄새 맡아보는 중...',
+  '주차장 아저씨께 귀동냥하는 중...',
+  '점심시간 줄 선 가게 훔쳐보는 중...',
+  '동네 강아지한테 힌트 얻는 중...',
+  '간판 빛바랜 노포 찾는 중...',
+  '지하철 출구 앞 두리번거리는 중...',
+  '회사원들 몰려가는 방향 따라가는 중...',
+  '메뉴판 가격 슬쩍 확인하는 중...',
+  '전단지 줍는 척 스캔하는 중...',
+  '고양이 따라 골목 깊숙이 들어가는 중...',
+  '편의점 알바생에게 물어보는 중...',
+  '건물 2층 창문 올려다보는 중...',
+  '육수 끓는 냄새 추적하는 중...',
+  '사장님 인심 좋은 집 찾는 중...',
+  '길 잃고도 꿋꿋이 찾는 중...',
+  '동네 이장님께 제보 받는 중...',
+  '밥공기 큰 집 레이더 가동 중...',
+  '배고픔 참으며 발품 파는 중...',
+  '오픈소스 지도 먼지 털어내는 중...',
+  '숨은 맛집 보물지도 해독 중...',
+  '거의 다 찾았어요! 조금만 더!'
+ ],
+ en:[
+  'Walking around nearby buildings...',
+  'Heading up to the second floor...',
+  'Knocking on a house... oops, wrong place!',
+  'Asking a friendly passerby...',
+  'Checking where Tom Cruise ate...',
+  'Asking the uncle with a toothpick...',
+  'Asking a passing taxi driver...',
+  'Exploring an unfamiliar alley...',
+  'Following a delivery rider...',
+  'Sniffing something delicious...',
+  'Checking which place has a line...',
+  'Reading faded signs for hidden gems...',
+  'Following the office lunch crowd...',
+  'Peeking at menus through windows...',
+  'Following a neighborhood cat...',
+  'Checking the corner for street food...',
+  'Sniffing out rich broth aroma...',
+  'Still walking, definitely not lost...',
+  'Scanning open-source map data...',
+  'Almost there! Just a moment!'
+ ]
+};
+function startLoadingTicker(isActive){
+ const pool=[...LOADING_MSGS[lang]];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ let idx=0;
+ status(pool[idx++%pool.length]);
+ return setInterval(()=>{if(isActive())status(pool[idx++%pool.length])},1100);
+}
+async function overpass(query,timeoutMs=25000){const ctrls=endpoints.map(()=>new AbortController()),timers=ctrls.map(c=>setTimeout(()=>c.abort(),timeoutMs));try{const data=await Promise.any(endpoints.map((ep,i)=>fetchOne(ep,query,ctrls[i])));return data}catch(e){const msg=e?.errors?.map(x=>x.name==='AbortError'?'timeout':x.message).join(', ')||e.message||'timeout';throw Error(msg)}finally{timers.forEach(clearTimeout);ctrls.forEach(c=>c.abort())}}
 function fromData(data,r){const seen=new Set(),all=[];for(const e of data.elements){const a=e.tags||{},baseName=(a['name:ko']||a.name||'').trim(),branch=(a.branch||'').trim(),name=branch&&!baseName.includes(branch)?baseName+' '+branch:baseName,lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;if(!name||isCafe(name)||!Number.isFinite(lat)||!Number.isFinite(lon))continue;const d=meters(position.lat,position.lon,lat,lon);if(d>r)continue;const key=e.type+':'+e.id;if(seen.has(key))continue;seen.add(key);const addr=[a['addr:street'],a['addr:housenumber']].filter(Boolean).join(' '),region=a['addr:suburb']||a['addr:quarter']||a['addr:district']||a['addr:borough']||a['addr:city']||'',gp=matchGoodPrice(name,addr,region,lat,lon),goodPrice=!!gp;pushP(all,{name,enName:a['name:en']||a.name||name,lat,lon,distance:d,address:addr||(gp?gp.addr.split(' ').slice(1,4).join(' '):''),category:classify(a),goodPrice,gpMenu:gp?gp.menu:'',tier:estimateTier(a,goodPrice)})}const cat=$('category').value,tier=$('budget').value,gpOnly=$('goodPriceOnly').checked;return all.filter(p=>(cat==='all'||p.category===cat)&&(!gpOnly||p.goodPrice)&&(gpOnly||tier==='all'||p.tier===tier)).sort((a,b)=>a.distance-b.distance)}
 const API_BASE='https://food-roulette.hyt1218.workers.dev';/* 건의 서버(Cloudflare Worker) 주소. 예: https://food-roulette-api.xxx.workers.dev */
 const CLOSE_THRESHOLD=3;
@@ -49,7 +112,7 @@ const TILE_GRID=0.05;
 const CAT_NAMES=['한식','중식','일식','양식','분식','기타'];
 const TIER_NAMES=['nobi','seomin','pyeongmin','yangban'];
 const tileCache=new Map();
-let tileMode=false,lastTileRows=null;
+let tileMode=false,lastTileRows=null,lastDetail=null;
 function tileKeys(lat,lon,r){
   const dLat=r/111320,dLon=r/(111320*Math.max(0.2,Math.cos(rad(lat))));
   const x0=Math.floor((lat-dLat)/TILE_GRID),x1=Math.floor((lat+dLat)/TILE_GRID);
@@ -120,8 +183,109 @@ async function probeTiles(){
   return false;
 }
 function applyData(data,r,fromCache){places=fromData(data,r);renderList();$('spin').disabled=!places.length;const gpNote=$('goodPriceOnly').checked&&!goodPriceLoaded?'\n'+t('goodMissing'):'';status((fromCache?t('cached')+'\n':'')+places.length+' '+t('found')+(!places.length?'\n'+t('empty'):'')+gpNote)}
-async function search(){if(!position){status(t('needGps'));return}const id=++req;await ovReady;reset();$('search').disabled=true;const r=Number($('radius').value),t0=Date.now();let ticker=null;try{if(tileMode||!goodPriceLoaded){const rows=await loadLocalTiles(position.lat,position.lon,r);if(id!==req)return;if(rows&&rows.length){tileMode=true;lastTileRows={lat:position.lat,lon:position.lon,r,rows};applyTileRows(rows,r);return}}const cached=readCache(position.lat,position.lon,r);if(cached){applyData(cached,r,true);return}status(t('loading'));ticker=setInterval(()=>{if(id===req)status(t('loading')+' ('+Math.floor((Date.now()-t0)/1000)+'s)')},1000);const data=await overpass(queryFor(position.lat,position.lon,r));if(id!==req)return;writeCache(position.lat,position.lon,r,data);applyData(data,r,false)}catch(e){if(id!==req)return;status(t('failed')+' ('+e.message+')')}finally{if(ticker)clearInterval(ticker);$('search').disabled=false}}
-$('lang').addEventListener('click',()=>{lang=lang==='ko'?'en':'ko';localStorage.setItem('foodLang',lang);translate();status(position?t('ready'):t('needGps'))});$('locate').addEventListener('click',locate);$('search').addEventListener('click',search);$('radius').addEventListener('input',()=>{$('radiusText').textContent=Number($('radius').value).toLocaleString()+'m'});function syncGoodPriceLock(){if($('goodPriceOnly').checked){$('budget').value='nobi';$('budget').disabled=true}else{$('budget').disabled=false}}syncGoodPriceLock();for(const id of ['radius','budget','category','goodPriceOnly'])$(id).addEventListener('change',()=>{if(id==='goodPriceOnly')syncGoodPriceLock();const r=Number($('radius').value);if(position){if(lastTileRows&&meters(position.lat,position.lon,lastTileRows.lat,lastTileRows.lon)<50&&r<=lastTileRows.r){applyTileRows(lastTileRows.rows,r);return}const cached=readCache(position.lat,position.lon,r);if(cached){applyData(cached,r,true);return}}reset();status(t('changed'))});$('toggle').addEventListener('click',()=>{const hidden=$('list').classList.toggle('hide');$('toggle').textContent=hidden?t('list'):t('close')});$('spin').addEventListener('click',()=>{if(spinning||!places.length)return;spinning=true;$('spin').disabled=true;const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);const winner=places[Math.floor(bytes[0]/4294967296*places.length)];rotation+=1440+Math.floor(Math.random()*360);$('wheel').style.transform=`rotate(${rotation}deg)`;$('result').classList.add('hide');setTimeout(()=>{$('result').replaceChildren(placeNode(winner));$('result').classList.remove('hide');spinning=false;$('spin').disabled=false},3100)});
+function filterPlaces(all,r){
+ const cat=$('category').value,tier=$('budget').value,gpOnly=$('goodPriceOnly').checked;
+ return all.filter(p=>p.distance<=r&&(cat==='all'||p.category===cat)&&(!gpOnly||p.goodPrice)&&(gpOnly||tier==='all'||p.tier===tier)).sort((a,b)=>a.distance-b.distance);
+}
+function tileRowsToAll(rows,r){
+ const out=[];
+ for(const row of rows){
+  const d=meters(position.lat,position.lon,row[1],row[2]);
+  if(d>r)continue;
+  const category=CAT_NAMES[row[3]]||'기타';
+  const goodPrice=row.length>=7;
+  const p={name:row[0],enName:row[0],lat:row[1],lon:row[2],distance:d,address:row[5]||'',category,goodPrice,gpMenu:goodPrice?(row[6]||''):'',tier:goodPrice?'nobi':(TIER_NAMES[row[4]]||'seomin')};
+  if(isCafe(p.name))continue;
+  if(!applyOverride(p))continue;
+  out.push(p);
+ }
+ return out;
+}
+function osmDataToAll(data,r){
+ const seen=new Set(),out=[];
+ for(const e of (data?.elements||[])){
+  const a=e.tags||{},baseName=(a['name:ko']||a.name||'').trim(),branch=(a.branch||'').trim();
+  const name=branch&&!baseName.includes(branch)?baseName+' '+branch:baseName;
+  const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
+  if(!name||isCafe(name)||!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+  const d=meters(position.lat,position.lon,lat,lon);
+  if(d>r)continue;
+  const key=e.type+':'+e.id;
+  if(seen.has(key))continue;
+  seen.add(key);
+  const addr=[a['addr:street'],a['addr:housenumber']].filter(Boolean).join(' ');
+  const region=a['addr:suburb']||a['addr:quarter']||a['addr:district']||a['addr:borough']||a['addr:city']||'';
+  const gp=matchGoodPrice(name,addr,region,lat,lon),goodPrice=!!gp;
+  pushP(out,{name,enName:a['name:en']||a.name||name,lat,lon,distance:d,address:addr||(gp?gp.addr.split(' ').slice(1,4).join(' '):''),category:classify(a),goodPrice,gpMenu:gp?gp.menu:'',tier:estimateTier(a,goodPrice)});
+ }
+ return out;
+}
+function mergePlaces(dbAll,osmAll){
+ const merged=[...dbAll];
+ const normArr=dbAll.map(p=>({n:normName(p.name),lat:p.lat,lon:p.lon}));
+ for(const op of osmAll){
+  const on=normName(op.name);
+  const dup=normArr.some(d=>meters(d.lat,d.lon,op.lat,op.lon)<=60&&(d.n===on||(d.n.length>=3&&on.length>=3&&(d.n.includes(on)||on.includes(d.n)))));
+  if(!dup){merged.push(op);normArr.push({n:on,lat:op.lat,lon:op.lon})}
+ }
+ return merged;
+}
+function applyMerged(all,r,note=''){
+ const gpOnly=$('goodPriceOnly').checked;
+ places=filterPlaces(all,r);
+ renderList();
+ $('spin').disabled=!places.length;
+ status(places.length+' '+t('found')+(note?'\n'+note:'')+(gpOnly&&!places.length?'\n'+t('goodMissing'):(!places.length?'\n'+t('empty'):'')));
+}
+async function search(detailed=false){
+ if(!position){status(t('needGps'));return}
+ const id=++req;reset();
+ $('search').disabled=true;$('detailSearch').disabled=true;
+ const r=Number($('radius').value);
+ let ticker=null;
+ try{
+  await ovReady;
+  if(id!==req)return;
+  if(detailed){
+   ticker=startLoadingTicker(()=>id===req);
+   const tileP=loadLocalTiles(position.lat,position.lon,r);
+   const cached=readCache(position.lat,position.lon,r);
+   const osmP=cached?Promise.resolve(cached):overpass(queryFor(position.lat,position.lon,r),25000).then(d=>{writeCache(position.lat,position.lon,r,d);return d});
+   const [tileRes,osmRes]=await Promise.allSettled([tileP,osmP]);
+   if(id!==req)return;
+   const rows=tileRes.status==='fulfilled'&&Array.isArray(tileRes.value)?tileRes.value:[];
+   if(rows.length){tileMode=true;lastTileRows={lat:position.lat,lon:position.lon,r,rows}}
+   const dbAll=tileRowsToAll(rows,r);
+   const osmOk=osmRes.status==='fulfilled'&&osmRes.value;
+   const osmAll=osmOk?osmDataToAll(osmRes.value,r):[];
+   const merged=mergePlaces(dbAll,osmAll);
+   lastDetail={lat:position.lat,lon:position.lon,r,all:merged,osmOk};
+   if(!rows.length&&!osmOk)throw Error('timeout');
+   applyMerged(merged,r,osmOk?'':t('detailFallback'));
+   return;
+  }
+  lastDetail=null;
+  if(tileMode||!goodPriceLoaded){
+   const rows=await loadLocalTiles(position.lat,position.lon,r);
+   if(id!==req)return;
+   if(rows&&rows.length){tileMode=true;lastTileRows={lat:position.lat,lon:position.lon,r,rows};applyTileRows(rows,r);return}
+  }
+  const cached=readCache(position.lat,position.lon,r);
+  if(cached){applyData(cached,r,true);return}
+  ticker=startLoadingTicker(()=>id===req);
+  const data=await overpass(queryFor(position.lat,position.lon,r),25000);
+  if(id!==req)return;
+  writeCache(position.lat,position.lon,r,data);
+  applyData(data,r,false);
+ }catch(e){
+  if(id!==req)return;
+  status(t('failed')+' ('+e.message+')');
+ }finally{
+  if(ticker)clearInterval(ticker);
+  $('search').disabled=false;$('detailSearch').disabled=false;
+ }
+}
+$('lang').addEventListener('click',()=>{lang=lang==='ko'?'en':'ko';localStorage.setItem('foodLang',lang);translate();status(position?t('ready'):t('needGps'))});$('locate').addEventListener('click',locate);$('search').addEventListener('click',()=>search(false));$('detailSearch').addEventListener('click',()=>search(true));$('radius').addEventListener('input',()=>{$('radiusText').textContent=Number($('radius').value).toLocaleString()+'m'});function syncGoodPriceLock(){if($('goodPriceOnly').checked){$('budget').value='nobi';$('budget').disabled=true}else{$('budget').disabled=false}}syncGoodPriceLock();for(const id of ['radius','budget','category','goodPriceOnly'])$(id).addEventListener('change',()=>{if(id==='goodPriceOnly')syncGoodPriceLock();const r=Number($('radius').value);if(position){if(lastDetail&&meters(position.lat,position.lon,lastDetail.lat,lastDetail.lon)<50&&r<=lastDetail.r){applyMerged(lastDetail.all,r,lastDetail.osmOk?'':t('detailFallback'));return}if(lastTileRows&&meters(position.lat,position.lon,lastTileRows.lat,lastTileRows.lon)<50&&r<=lastTileRows.r){applyTileRows(lastTileRows.rows,r);return}const cached=readCache(position.lat,position.lon,r);if(cached){applyData(cached,r,true);return}}reset();status(t('changed'))});$('toggle').addEventListener('click',()=>{const hidden=$('list').classList.toggle('hide');$('toggle').textContent=hidden?t('list'):t('close')});$('spin').addEventListener('click',()=>{if(spinning||!places.length)return;spinning=true;$('spin').disabled=true;const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);const winner=places[Math.floor(bytes[0]/4294967296*places.length)];rotation+=1440+Math.floor(Math.random()*360);$('wheel').style.transform=`rotate(${rotation}deg)`;$('result').classList.add('hide');setTimeout(()=>{$('result').replaceChildren(placeNode(winner));$('result').classList.remove('hide');spinning=false;$('spin').disabled=false},3100)});
 const L=(ko,en)=>lang==='en'?en:ko;
 const sheet=$('sheet'),panel=$('panel');
 function closeSheet(){sheet.classList.add('hide');panel.replaceChildren()}
