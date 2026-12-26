@@ -104,7 +104,7 @@ let OV={};
 const pkey=(n,la,lo)=>String(n).trim()+'|'+Number(la).toFixed(5)+'|'+Number(lo).toFixed(5);
 function tierFromPrice(v){return v<=8000?'nobi':v<=15000?'seomin':v<=25000?'pyeongmin':'yangban'}
 const CAFE_RE=/카페|커피|스타벅스|이디야|투썸|메가\s*mgc|메가커피|컴포즈|빽다방|할리스|탐앤탐스|폴바셋|엔제리너스|공차|설빙|배스킨라빈스|베스킨라빈스|파리바게뜨|뚜레쥬르|디저트|마카롱|케이크|와플|도넛|베이커리|빵집|찻집|티하우스|cafe|coffee|bakery|dessert/i;
-const NON_FOOD_RE=/학원|어학원|교습소|독서실|스터디카페|연수원|장례식장|미용실|헤어샵|네일샵|부동산|세탁소|노래방|pc방|당구장|헬스장|필라테스|요가|어린이집|유치원|GlobalYBM/i;
+const NON_FOOD_RE=/학원|어학원|교습소|독서실|스터디카페|연수원|교육원|장례식장|요양병원|요양원|미용실|헤어샵|네일샵|부동산|세탁소|노래방|pc방|당구장|헬스장|필라테스|요가|어린이집|유치원|고등학교|중학교|초등학교|GlobalYBM|고메드갤러리아|아워홈|삼성웰스토리|웰스토리|씨제이프레시웨이|CJ프레시웨이|현대그린푸드|신세계푸드|동원홈푸드|풀무원푸드앤컬처|푸디스트|본푸드서비스|아라마크|이씨엠디|케이터링|캐터링|구내식당|직원식당|학생식당|사내식당|카페테리아|위탁급식|인터네셔널|인터내셔널|홀딩스|코퍼레이션|에프앤비|F&B|푸드서비스|인더스트리|엔터테인먼트|라이브쇼핑|데이터센터|합숙소|기숙사|컨벤션|연회장|탁구단|물류센터|공장|본사$|매점$|라운지$/i;
 const isCafe=n=>CAFE_RE.test(String(n||''))||NON_FOOD_RE.test(String(n||''));
 function applyOverride(p){p.key=p.key||pkey(p.name,p.lat,p.lon);p.closedCount=0;const o=OV[p.key];if(!o)return true;if(o.x||o.c>=CLOSE_THRESHOLD)return false;p.closedCount=o.c||0;if(o.p){p.tier=tierFromPrice(o.p);p.userPrice=o.p}return true}
 function pushP(arr,p){if(applyOverride(p))arr.push(p)}
