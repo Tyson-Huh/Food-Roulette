@@ -1,6 +1,6 @@
 // Food-Roulette 건의/신고 API (Cloudflare Worker)
-//  GET  /overrides  -> { "<place key>": { p: 중간값 가격|null, c: 폐업신고수, x: 삭제여부 } }
-//  POST /report     -> {type:'price'|'closed'|'suggest', ...}
+//  GET  /overrides  -> { "<place key>": { p: 중간값 가격|null, c: 폐업신고수, x: 삭제여부, l: 하트수, m: 내하트여부 } }
+//  POST /report     -> {type:'price'|'closed'|'like'|'suggest', ...}
 // 가격/폐업 데이터는 GitHub 저장소의 DATA_BRANCH 브랜치 overrides.json 에 커밋되고,
 // 기타 건의사항은 GitHub Issue(라벨: 건의사항)로 수집됩니다.
 // 필요한 Secret: GITHUB_TOKEN (대상 저장소 Contents + Issues 읽기/쓰기), 선택: SALT
@@ -52,7 +52,7 @@ async function mutate(env, fn, message) {
   throw Error('busy');
 }
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
-const view = e => ({ p: e.p?.length ? median(e.p.map(x => x.v)) : null, c: (e.x || []).length, x: (e.x || []).length >= CLOSE_THRESHOLD });
+const view = (e, id = '') => ({ p: e.p?.length ? median(e.p.map(x => x.v)) : null, c: (e.x || []).length, x: (e.x || []).length >= CLOSE_THRESHOLD, l: (e.l || []).length, m: !!(id && (e.l || []).includes(id)) });
 async function who(env, req) {
   const ip = req.headers.get('cf-connecting-ip') || 'unknown';
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.SALT || 'food-roulette') + ip));
@@ -68,9 +68,10 @@ export default {
     try {
       if (url.pathname === '/overrides' && req.method === 'GET') {
         const { data } = await readData(env);
+        const id = await who(env, req);
         const out = {};
-        for (const [k, e] of Object.entries(data)) out[k] = view(e);
-        return json(env, req, out, 200, { 'cache-control': 'public, max-age=30' });
+        for (const [k, e] of Object.entries(data)) out[k] = view(e, id);
+        return json(env, req, out, 200, { 'cache-control': 'no-store' });
       }
       if (url.pathname === '/report' && req.method === 'POST') {
         const b = await req.json().catch(() => null);
@@ -91,7 +92,7 @@ export default {
           const e = await mutate(env, d => {
             const o = d[key] ||= { n: name, a: clean(b.address, 120) };
             o.p = (o.p || []).filter(x => x.i !== id); o.p.push({ i: id, v, t: Date.now() }); o.p = o.p.slice(-MAX_PRICES);
-            return view(o);
+            return view(o, id);
           }, `가격 입력: ${name} ${v}원`);
           return json(env, req, { ok: true, entry: e });
         }
@@ -99,8 +100,18 @@ export default {
           const e = await mutate(env, d => {
             const o = d[key] ||= { n: name, a: clean(b.address, 120) };
             o.x = o.x || []; if (!o.x.includes(id)) o.x.push(id);
-            return view(o);
+            return view(o, id);
           }, `폐업 신고: ${name}`);
+          return json(env, req, { ok: true, entry: e });
+        }
+        if (b.type === 'like') {
+          const e = await mutate(env, d => {
+            const o = d[key] ||= { n: name, a: clean(b.address, 120) };
+            o.l = o.l || [];
+            const idx = o.l.indexOf(id);
+            if (idx >= 0) o.l.splice(idx, 1); else o.l.push(id);
+            return view(o, id);
+          }, `하트: ${name}`);
           return json(env, req, { ok: true, entry: e });
         }
       }
